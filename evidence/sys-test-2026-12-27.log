@@ -1,0 +1,93 @@
+# System test evidence — work/docs/03-system-test.md (SYS-01..SYS-15)
+# date: 2026-12-27
+# host: Windows, Node v24.16.0
+# cwd: I:\workspace\00_projests_orca
+# cmd: node --test test/*.test.mjs
+# tested files: src/ringbuf.mjs, test/ringbuf.test.mjs
+# exit_code: 0
+# summary: tests 14 / suites 0 / pass 14 / fail 0 / cancelled 0 / skipped 0 / todo 0
+
+===== RAW OUTPUT — RUN 1 (canonical command, exit 0, wall 273 ms) =====
+✔ ST-00 module shape: named export RingBuffer, methods and getters on prototype (4.7496ms)
+✔ ST-01 capacity=1 boundary (0.4071ms)
+✔ ST-02 full push returns false, increments overflow, keeps existing elements (0.1932ms)
+✔ ST-03 empty shift returns undefined and changes no state (0.2291ms)
+✔ ST-04 wrap-around keeps FIFO order (0.2788ms)
+✔ ST-05 invalid capacity: non-number throws TypeError, non-positive-integer number throws RangeError (1.0126ms)
+✔ ST-06 size/overflow/capacity are read-only getters without setters (0.4125ms)
+✔ ST-07 stores undefined and falsy values; size distinguishes stored undefined from empty (0.3243ms)
+✔ ST-08 overflow accumulates and never resets (0.229ms)
+✔ ST-09 object/array/function stored and returned by reference, unmodified (0.4544ms)
+✔ ST-10 100 rounds of wrap-around FIFO with full-state rejections (0.4601ms)
+✔ S-10 capacity=2: reuse slot freed by shift, FIFO order preserved (0.2056ms)
+✔ ST-11 two RingBuffer instances are independent (0.1739ms)
+✔ ST-12 differential against array reference model with deterministic sequence (1.9409ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.8001
+
+===== RAW OUTPUT — RUN 2 (repeat for SYS-14, canonical command, exit 0, wall 222 ms) =====
+✔ ST-00 module shape: named export RingBuffer, methods and getters on prototype (3.2883ms)
+✔ ST-01 capacity=1 boundary (0.2949ms)
+✔ ST-02 full push returns false, increments overflow, keeps existing elements (0.233ms)
+✔ ST-03 empty shift returns undefined and changes no state (0.1868ms)
+✔ ST-04 wrap-around keeps FIFO order (0.4043ms)
+✔ ST-05 invalid capacity: non-number throws TypeError, non-positive-integer number throws RangeError (1.4123ms)
+✔ ST-06 size/overflow/capacity are read-only getters without setters (0.3956ms)
+✔ ST-07 stores undefined and falsy values; size distinguishes stored undefined from empty (0.2606ms)
+✔ ST-08 overflow accumulates and never resets (0.2301ms)
+✔ ST-09 object/array/function stored and returned by reference, unmodified (0.3996ms)
+✔ ST-10 100 rounds of wrap-around FIFO with full-state rejections (0.4687ms)
+✔ S-10 capacity=2: reuse slot freed by shift, FIFO order preserved (0.2225ms)
+✔ ST-11 two RingBuffer instances are independent (0.1563ms)
+✔ ST-12 differential against array reference model with deterministic sequence (1.9272ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.2954
+
+===== SYS-14 SOAK OP-COUNT CHECK =====
+# cmd: node -e "<LCG reference replay for ST-12 + analytic count for ST-10>"
+# output: ST-12 steps=500 drain=2 plusFinalEmptyShift=1 totalOps=503
+# output: ST-10 totalOps=610
+# output: COMBINED=1113
+# conclusion: ST-10 (610 ops) + ST-12 (503 ops) = 1113 deterministic ops >= 1000; no extra soak test added.
+# repeatability: run 1 and run 2 both exit 0 with 14/14 pass; outputs differ only in per-test timing and duration_ms.
+
+===== PER-CASE VERDICTS =====
+# every PASS below is backed by a ✔ line in RUN 1 RAW OUTPUT above; command for all: node --test test/*.test.mjs
+SYS-01 | PASS | ST-00 module shape: named export RingBuffer, methods and getters on prototype | cmd: node --test test/*.test.mjs
+SYS-02 | PASS | ST-04 wrap-around keeps FIFO order | cmd: node --test test/*.test.mjs
+SYS-03 | PASS | ST-10 100 rounds of wrap-around FIFO with full-state rejections | cmd: node --test test/*.test.mjs
+SYS-04 | PASS | ST-02 full push returns false, increments overflow, keeps existing elements | cmd: node --test test/*.test.mjs
+SYS-05 | PASS | ST-03 empty shift returns undefined and changes no state | cmd: node --test test/*.test.mjs
+SYS-06 | PASS | ST-01 capacity=1 boundary | cmd: node --test test/*.test.mjs
+SYS-07 | PASS | ST-08 overflow accumulates and never resets | cmd: node --test test/*.test.mjs
+SYS-08 | PASS | ST-05 invalid capacity: non-number throws TypeError, non-positive-integer number throws RangeError | cmd: node --test test/*.test.mjs
+SYS-09 | PASS | ST-06 size/overflow/capacity are read-only getters without setters | cmd: node --test test/*.test.mjs
+SYS-10 | PASS | ST-07 stores undefined and falsy values; size distinguishes stored undefined from empty | cmd: node --test test/*.test.mjs
+SYS-11 | PASS | ST-09 object/array/function stored and returned by reference, unmodified | cmd: node --test test/*.test.mjs
+SYS-12 | PASS | ST-11 two RingBuffer instances are independent | cmd: node --test test/*.test.mjs
+SYS-13 | PASS | ST-12 differential against array reference model with deterministic sequence | cmd: node --test test/*.test.mjs
+SYS-14 | PASS | ST-10 + ST-12 both ✔ in RUN 1 and RUN 2 (exit 0 twice); op count 610+503=1113 >= 1000 | cmd: node --test test/*.test.mjs (x2) + node -e op-count replay
+SYS-15 | PASS | S-10 capacity=2: reuse slot freed by shift, FIFO order preserved | cmd: node --test test/*.test.mjs
+
+===== TALLY =====
+PASS: 15 | FAIL: 0 | NOT-RUN: 0
+
+===== DISCREPANCIES / NOTES =====
+- No test file was added or modified for this run; test/ringbuf.test.mjs already contains all 14 cases mapped in 03-system-test.md §3.
+- ST-01 (SYS-06) is a superset of the plan row: after shift→a it also pushes 'c', shifts 'c', then asserts empty shift→undefined and size 0.
+- ST-04 (SYS-02) is a superset of the plan row: it also asserts a final empty shift→undefined.
+- ST-05 (SYS-08) is a superset of the plan row: also rejects Symbol, 1n and ()=>1 with TypeError.
+- SYS-14 was executed as the plan defines it (coverage via ST-10 + ST-12, not a separate soak file); the 1113-op count and repeat run are recorded above.
+- Hardware/N-A items in 03-system-test.md §4 remain not applicable and are not marked PASS.

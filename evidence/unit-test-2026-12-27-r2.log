@@ -1,0 +1,25 @@
+# cwd: I:\workspace\00_projests_orca 
+# cmd: node --test test/*.test.mjs 
+✔ ST-00 module shape: named export RingBuffer, methods and getters on prototype (3.3093ms)
+✔ ST-01 capacity=1 boundary (0.3066ms)
+✔ ST-02 full push returns false, increments overflow, keeps existing elements (0.1801ms)
+✔ ST-03 empty shift returns undefined and changes no state (0.1493ms)
+✔ ST-04 wrap-around keeps FIFO order (0.2367ms)
+✔ ST-05 invalid capacity: non-number throws TypeError, non-positive-integer number throws RangeError (0.9219ms)
+✔ ST-06 size/overflow/capacity are read-only getters without setters (0.3717ms)
+✔ ST-07 stores undefined and falsy values; size distinguishes stored undefined from empty (0.301ms)
+✔ ST-08 overflow accumulates and never resets (0.2256ms)
+✔ ST-09 object/array/function stored and returned by reference, unmodified (0.3756ms)
+✔ ST-10 100 rounds of wrap-around FIFO with full-state rejections (0.4949ms)
+✔ S-10 capacity=2: reuse slot freed by shift, FIFO order preserved (0.2406ms)
+✔ ST-11 two RingBuffer instances are independent (0.1822ms)
+✔ ST-12 differential against array reference model with deterministic sequence (2.6331ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 140.5921
+# exit_code: 0 

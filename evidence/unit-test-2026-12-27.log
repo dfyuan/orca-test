@@ -1,0 +1,60 @@
+# cwd: I:\workspace\00_projests_orca 
+# cmd: node --test test/ 
+node:internal/modules/cjs/loader:1503
+  throw err;
+  ^
+
+Error: Cannot find module 'I:\workspace\00_projests_orca\test'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1500:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1116:12)
+    at Module._load (node:internal/modules/cjs/loader:1285:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.16.0
+✖ test (77.266ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95.237
+
+✖ failing tests:
+
+test at test:1:1
+✖ test (77.266ms)
+  'test failed'
+# exit_code: 1 
+ 
+# cmd: node --test test/*.test.mjs 
+✔ ST-00 module shape: named export RingBuffer, methods and getters on prototype (4.4515ms)
+✔ ST-01 capacity=1 boundary (1.0234ms)
+✔ ST-02 full push returns false, increments overflow, keeps existing elements (0.6975ms)
+✔ ST-03 empty shift returns undefined and changes no state (0.4661ms)
+✔ ST-04 wrap-around keeps FIFO order (0.3226ms)
+✔ ST-05 invalid capacity: non-number throws TypeError, non-positive-integer number throws RangeError (1.0383ms)
+✔ ST-06 size/overflow/capacity are read-only getters without setters (0.4656ms)
+✔ ST-07 stores undefined and falsy values; size distinguishes stored undefined from empty (0.2605ms)
+✔ ST-08 overflow accumulates and never resets (0.2258ms)
+✔ ST-09 object/array/function stored and returned by reference, unmodified (0.4793ms)
+✔ ST-10 100 rounds of wrap-around FIFO with full-state rejections (0.4517ms)
+✔ ST-11 two RingBuffer instances are independent (0.1973ms)
+✔ ST-12 differential against array reference model with deterministic sequence (1.8127ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 158.0515
+# exit_code: 0 

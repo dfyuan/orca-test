@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "embedded-lead",
+  "permissions": [
+    { "action": "shell", "resource": "node test/*", "effect": "allow" },
+    { "action": "shell", "resource": "node --test*", "effect": "allow" }
+  ],
+  "commands": {
+    "unit-test": {
+      "description": "test-engineer: write/run node:test unit tests and save evidence",
+      "agent": "test-engineer",
+      "template": "为参数中指定的模块编写或更新 test/ 下的 node:test 用例并运行 `node --test test/*.test.mjs`，原始输出保存到 evidence/。不得宣称未运行的用例通过。"
+    }
+  }
+}
